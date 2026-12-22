@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.env.*
+!.env.example
+.wrangler/
+node_modules/
+# model weights
+*.safetensors
+*.gguf
+*.npz
+*.pth
+# video intermediates
+video/build/
