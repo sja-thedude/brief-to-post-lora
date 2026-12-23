@@ -79,8 +79,12 @@ def format_checks(text):
 def score(text):
     """The four published metrics, plus the format breakdown."""
     fmt = format_checks(text)
-    prose = [HASHTAG.sub("", b) for b in blocks_of(text)[1:]]
-    sentences = [s for block in prose for s in split_sentences(block)]
+    # Everything after the hook, however the post is laid out: missing blank lines
+    # should cost a post its format point, not its call to action as well.
+    lines = [HASHTAG.sub("", x).strip() for x in text.strip().splitlines() if x.strip()]
+    sentences = [s for line in lines[1:] for s in split_sentences(line)]
+    if len(lines) == 1:
+        sentences = split_sentences(lines[0])[1:]
     return {
         "format_followed": all(fmt.values()),
         "three_hashtags": len(HASHTAG.findall(text)) == 3,

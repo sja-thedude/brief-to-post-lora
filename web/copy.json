@@ -1,0 +1,10 @@
+{
+  "video_length": "75 seconds",
+  "first_example": 1,
+  "score_sentence": "Out of {n} test briefs, the original model passed all four checks on {base_all}. The fine-tuned model passed all four on {tuned_all}.",
+  "train_sentence": "I trained 8 layers for {iters} iterations, one example at a time. The loss on unseen examples went from {val_first} to {val_last}.",
+  "limits": [
+    ["The scores check shape, not quality", "They count sentences, hashtags and dashes. They do not tell you whether a post is true, persuasive or pleasant to read."],
+    ["The test is small", "With {n} briefs, one post moves a score by 5 points. Treat small gaps between the two models as noise."]
+  ]
+}

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brief to Post: a small LoRA fine-tuning demo</title>
+<meta name="description" content="Qwen2.5 7B, fine-tuned on a MacBook to turn a short business brief into a marketing post. Compare saved outputs from 20 test briefs, with every score.">
+<meta name="theme-color" content="#f3f6f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1613" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Brief to Post: a small LoRA fine-tuning demo">
+<meta property="og:description" content="One brief, two models, every score. Saved results from 20 test briefs.">
+<meta property="og:url" content="{{SITE_URL}}/">
+<meta property="og:image" content="{{SITE_URL}}/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Brief to Post, a LoRA fine-tuning demo by Syeda Juveria Afreen">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{{SITE_URL}}/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>
+try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t } catch (e) {}
+document.documentElement.classList.add('js')
+</script>
+</head>
+<body>
+<a class="skip" href="#compare">Skip to the comparison</a>
+
+<header class="bar wrap">
+  <a class="mark" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="13" height="3.4" rx="1"/><rect x="3" y="9" width="18" height="3.4" rx="1"/><rect class="a" x="3" y="15" width="10" height="3.4" rx="1"/></svg>Brief to Post</a>
+  <nav aria-label="Page">
+    <a href="#compare">Compare</a><a href="#scores">Scores</a><a href="#training">Training</a><a href="#video">Video</a>
+  </nav>
+  <button id="theme" type="button" aria-label="Switch to dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+</header>
+
+<main id="top">
+<section class="hero wrap">
+  <div>
+    <h1>Teaching a model one&nbsp;house&nbsp;style</h1>
+    <p class="lede">A short business brief goes in. A marketing post comes out: a hook, a few short sentences, a call to action and three hashtags. I fine-tuned Qwen2.5 7B on a MacBook to do it, then scored it against the original model.</p>
+    <p class="actions"><a class="btn" href="#compare">Compare the outputs</a><a class="link" href="#video">Watch the video</a></p>
+    <p class="by">A project by Syeda Juveria Afreen</p>
+  </div>
+  <svg class="art" viewBox="0 0 520 420" role="img" aria-label="Illustration: a rough brief on the left becomes a tidy four-part post on the right">
+    <g class="slip"><path d="M24 62 L208 40 L230 232 L46 254 Z"/><g class="scrawl"><path d="M56 96 q20 -14 38 -3 t38 -5 t40 -5"/><path d="M60 126 q26 -12 44 -4 t48 -6 t38 -5"/><path d="M64 157 q16 -11 34 -4 t30 -4"/><path d="M67 188 q24 -12 42 -4 t46 -6 t28 -4"/></g></g>
+    <path class="arrow" d="M176 272 C186 330 214 344 252 340 M238 328 L253 340 L239 352"/>
+    <g class="sheet"><rect x="270" y="66" width="228" height="312" rx="6"/>
+      <rect class="b1 seg" x="296" y="96" width="150" height="20" rx="3"/>
+      <g class="b2 seg"><rect x="296" y="146" width="176" height="10" rx="3"/><rect x="296" y="166" width="164" height="10" rx="3"/><rect x="296" y="186" width="176" height="10" rx="3"/><rect x="296" y="206" width="104" height="10" rx="3"/></g>
+      <rect class="b3 seg" x="296" y="246" width="136" height="32" rx="16"/>
+      <g class="b4 seg"><rect x="296" y="314" width="50" height="18" rx="9"/><rect x="354" y="314" width="62" height="18" rx="9"/><rect x="424" y="314" width="46" height="18" rx="9"/></g></g>
+  </svg>
+</section>
+
+<section id="compare" class="wrap" aria-labelledby="compare-h">
+  <div class="head"><h2 id="compare-h">Same brief, both models</h2>
+  <p>These are saved results, not live generation. Both models had the same prompt, with every style rule written in it, and the same settings. Neither had seen these briefs.</p></div>
+
+  <div class="picker">
+    <button type="button" id="prev" aria-label="Previous brief"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <label><span class="sr">Choose a test brief</span><select id="pick">{{OPTIONS}}</select></label>
+    <button type="button" id="next" aria-label="Next brief"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+
+  <div id="stage" aria-live="polite">{{FIRST_EXAMPLE}}</div>
+  <noscript><p class="note">Turn on JavaScript to browse all 20 briefs. The full set is also in results.json.</p></noscript>
+</section>
+
+<section id="scores" class="wrap" aria-labelledby="scores-h">
+  <div class="head"><h2 id="scores-h">The scores, as measured</h2><p>{{SCORE_SENTENCE}}</p></div>
+  <div class="sheetbox">{{SCORE_TABLE}}</div>
+  <details><summary>What went wrong inside the format rule</summary>{{FORMAT_TABLE}}</details>
+  <details><summary>How each score is decided</summary>
+    <dl class="rules">
+      <dt>Format followed</dt><dd>Four parts separated by blank lines: a hook of 12 words or fewer, 2 to 3 sentences of 25 words or fewer, one call to action sentence, then a line of hashtags.</dd>
+      <dt>Exactly 3 hashtags</dt><dd>The post contains three hashtags, no more and no fewer.</dd>
+      <dt>Call to action</dt><dd>Any sentence after the hook opens with an instruction such as visit, book or try. It does not have to be in the right place.</dd>
+      <dt>No em dashes</dt><dd>The em dash character does not appear.</dd>
+    </dl>
+  </details>
+</section>
+
+<section id="training" class="wrap" aria-labelledby="training-h">
+  <div class="head"><h2 id="training-h">How it was trained</h2>
+  <p>Everything ran on a MacBook Pro with an M1 Pro chip and 16 GB of memory, using MLX. {{TRAIN_SENTENCE}}</p></div>
+  <div class="two">
+    <figure class="sheetbox">
+      <figcaption><strong>240 examples, three separate jobs</strong><span>Each dot is one generated brief and post, all for fictional businesses.</span></figcaption>
+      {{DOTS}}
+    </figure>
+    <figure class="sheetbox">
+      <figcaption><strong>Loss during training</strong><span>Lower means the model finds the example posts less surprising.</span></figcaption>
+      {{LOSS_CHART}}
+      <details><summary>See the numbers</summary>{{LOSS_TABLE}}</details>
+    </figure>
+  </div>
+</section>
+
+<section id="video" class="wrap" aria-labelledby="video-h">
+  <div class="head"><h2 id="video-h">The project in {{VIDEO_LENGTH}}</h2><p>Recorded from this page. The narration is a synthetic voice, made with Kokoro.</p></div>
+  <video controls playsinline preload="metadata" poster="media/poster.jpg" width="1920" height="1080"><source src="media/demo.mp4" type="video/mp4">Your browser cannot play this video.</video>
+  <details><summary>Read the transcript</summary>{{TRANSCRIPT}}</details>
+</section>
+
+<section id="limits" class="wrap" aria-labelledby="limits-h">
+  <div class="head"><h2 id="limits-h">What this does not show</h2></div>
+  <ul class="limits">
+    {{LIMITS}}
+  </ul>
+</section>
+</main>
+
+<footer class="wrap">
+  <p><strong>Brief to Post</strong> by Syeda Juveria Afreen. All businesses are fictional.</p>
+  <p>Built on Qwen2.5 7B Instruct (Apache 2.0), MLX and MLX LM (MIT) and Kokoro (Apache 2.0). Fonts: Bricolage Grotesque and Atkinson Hyperlegible (SIL OFL).</p>
+  <p><a href="results.json">Download results.json</a></p>
+</footer>
+<script id="data" type="application/json">{{DATA}}</script>
+<script src="app.js"></script>
+</body>
+</html>
