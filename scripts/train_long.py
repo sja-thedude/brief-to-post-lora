@@ -41,7 +41,9 @@ def main():
     a = p.parse_args()
     out, logs = ROOT / "adapters" / a.name, ROOT / "logs"
     state_file, log = logs / f"{a.name}-summary.json", logs / f"{a.name}.log"
-    state = json.loads(state_file.read_text())
+    state = (json.loads(state_file.read_text()) if state_file.exists()
+             else dict(name=a.name, iters=a.iters, done=0, seconds=0, segments=[]))
+    out.mkdir(parents=True, exist_ok=True)
     deadline = time.time() + a.max_hours * 3600
     mem = open(logs / f"{a.name}-memory.csv", "a", newline="")
     w = csv.writer(mem)

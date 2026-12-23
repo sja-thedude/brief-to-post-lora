@@ -1,0 +1,134 @@
+{
+  "scenes": [
+    {
+      "id": "problem",
+      "lines": [
+        "This is Brief to Post, a project by Syeda Juveria Afreen.",
+        "A language model can write a marketing post. Getting the same format every time is harder.",
+        "The style here is strict: a hook, two or three short sentences, a call to action, and three hashtags."
+      ],
+      "shots": [
+        {
+          "to": ".hero",
+          "say": "This is Brief to Post, a project by Sayeda Juvairia Afreen."
+        },
+        {
+          "to": ".hero"
+        },
+        {
+          "to": ".hero",
+          "dim": ".hero > div"
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "lines": [
+        "The data is 240 generated examples, all for fictional businesses.",
+        "200 train the model, 20 check its progress, and 20 stay hidden for the final test."
+      ],
+      "shots": [
+        {
+          "to": "#training .two",
+          "dim": "#training figure:nth-child(2)",
+          "say": "The data is two hundred and forty generated examples, all for fictional businesses."
+        },
+        {
+          "to": "#training .two",
+          "dim": "#training figure:nth-child(2)",
+          "say": "Two hundred train the model, twenty check its progress, and twenty stay hidden for the final test."
+        }
+      ]
+    },
+    {
+      "id": "training",
+      "lines": [
+        "Qwen2.5 7B was fine-tuned with LoRA on a MacBook, using MLX.",
+        "After about 125 steps it started to overfit, so that earlier checkpoint is the one tested here."
+      ],
+      "shots": [
+        {
+          "to": "#training .two",
+          "dim": "#training figure:nth-child(1)",
+          "say": "Kwen two point five, seven B, was fine-tuned with Lora on a MacBook, using M L X."
+        },
+        {
+          "to": "#training .two",
+          "dim": "#training figure:nth-child(1)",
+          "say": "After about one hundred and twenty five steps it started to overfit, so that earlier checkpoint is the one tested here."
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "lines": [
+        "Here is one hidden brief. Both models get the same prompt, with every rule written out.",
+        "The original model runs the hook and body together, and adds an em dash.",
+        "The fine-tuned model gets every part right."
+      ],
+      "shots": [
+        {
+          "to": "#stage",
+          "example": 10,
+          "lit": ".brief"
+        },
+        {
+          "to": "#stage",
+          "example": 10,
+          "lit": ".out.base",
+          "dim": ".out.tuned"
+        },
+        {
+          "to": "#stage",
+          "example": 10,
+          "lit": ".out.tuned",
+          "dim": ".out.base"
+        }
+      ]
+    },
+    {
+      "id": "scores",
+      "lines": [
+        "Across 20 test briefs, the original model passed all four checks 0 times. The fine-tuned model passed 12.",
+        "That is a clear gain, but it still broke the format on 8 of the 20."
+      ],
+      "shots": [
+        {
+          "to": "#scores .sheetbox",
+          "say": "Across twenty test briefs, the original model passed all four checks zero times. The fine-tuned model passed twelve."
+        },
+        {
+          "to": "#scores .sheetbox",
+          "dim": ".scores tbody tr:nth-child(n+2), .scores tfoot",
+          "say": "That is a clear gain, but it still broke the format on eight of the twenty."
+        }
+      ]
+    },
+    {
+      "id": "limit",
+      "lines": [
+        "And the scores check shape, not truth. This post says day passes are free. The brief never said that.",
+        "So a person should still check every post before it goes out.",
+        "All 20 results, good and bad, are on this page."
+      ],
+      "shots": [
+        {
+          "to": "#stage",
+          "example": 15,
+          "lit": ".out.tuned",
+          "dim": ".out.base"
+        },
+        {
+          "to": "#stage",
+          "example": 15,
+          "lit": ".out.tuned",
+          "dim": ".out.base"
+        },
+        {
+          "to": "#scores .sheetbox",
+          "say": "All twenty results, good and bad, are on this page."
+        }
+      ]
+    }
+  ]
+}

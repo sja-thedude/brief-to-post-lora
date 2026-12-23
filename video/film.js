@@ -4,9 +4,10 @@
   css.textContent = `
     *,*::before{animation:none!important;transition:none!important}
     html{scroll-behavior:auto!important;scrollbar-width:none}
-    #cap{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);max-width:980px;width:max-content;z-index:99;
-      background:#0f1613;color:#fff;font:600 25px/1.35 Atkinson;padding:12px 24px;border-radius:10px;text-align:center;text-wrap:balance}
+    #cap{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);max-width:1130px;width:max-content;z-index:99;
+      background:#0f1613;color:#fff;font:600 24px/1.35 Atkinson;padding:10px 22px;border-radius:10px;text-align:center;text-wrap:balance}
     body{padding-bottom:300px}
+    #scores details{visibility:hidden}
     .dim{opacity:.22}`
   document.head.append(css)
   const cap = document.createElement('div')
@@ -30,7 +31,7 @@
     setExample(last)
     const el = document.querySelector(l.to)
     const r = el.getBoundingClientRect()
-    const room = innerHeight - 110
+    const room = innerHeight - 100
     const top = r.top + scrollY
     const y = r.height < room ? top - (room - r.height) / 2 : top - (l.offset ?? 20)
     return { y: Math.max(0, Math.round(y)), example: last }

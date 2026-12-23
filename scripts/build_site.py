@@ -106,7 +106,7 @@ def dots():
             f'<ul class="key">{key("tr", "200 to train on")}{key("va", "20 to check progress during training")}{key("te", "20 kept aside for the final test")}</ul>')
 
 
-def loss_chart(points):
+def loss_chart(points, chosen):
     w, h, l, r, t, b = 520, 300, 40, 14, 12, 34
     last, top = max(points), max(v for p in points.values() for v in p.values())
     ymax = int(top) + 1
@@ -116,6 +116,8 @@ def loss_chart(points):
                 for k in range(ymax + 1))
     step = 100 if last > 100 else 10
     s += "".join(f'<text class="tick" x="{x(k)}" y="{h - 10}" text-anchor="{"end" if k == last else "middle"}">{k}</text>' for k in range(0, last + 1, step))
+    s += (f'<line class="kept" x1="{x(chosen)}" x2="{x(chosen)}" y1="{t}" y2="{h - b}"/>'
+          f'<text class="lab" x="{x(chosen) + 8}" y="{t + 16}">Checkpoint kept: {chosen}</text>')
     for key, cls in (("train", "train"), ("valid", "valid")):
         pts = [(x(i), y(p[key])) for i, p in points.items() if key in p]
         s += f'<polyline class="ln {cls}" points="{" ".join(f"{a},{c}" for a, c in pts)}"/>'
@@ -139,12 +141,12 @@ def main():
     first = copy["first_example"] - 1
     examples = [example_html(e) for e in r["examples"]]
     scores, fmt = score_tables(r)
-    chart, loss_table, loss, width = loss_chart(points)
+    chart, loss_table, loss, width = loss_chart(points, copy["chosen_iteration"])
     b, t, n = r["totals"]["base"], r["totals"]["fine_tuned"], r["test_examples"]
-    facts = dict(n=n, base_all=b["all_four"], tuned_all=t["all_four"], base_format=b["format_followed"],
+    run = json.loads((ROOT / "logs/run600-summary.json").read_text())
+    facts = dict(n=n, chosen=copy["chosen_iteration"], tuned_miss=n - t["format_followed"], pauses=len(run["segments"]) - 1, base_all=b["all_four"], tuned_all=t["all_four"], base_format=b["format_followed"],
                  tuned_format=t["format_followed"], val_first=f'{points[1]["valid"]:.2f}',
-                 val_last=f'{points[max(points)]["valid"]:.2f}', iters=max(points),
-                 minutes=round(json.loads((ROOT / "logs/run600-summary.json").read_text())["seconds"] / 60))
+                 iters=max(points))
     transcript = ""
     if (ROOT / "video/script.json").exists():
         transcript = '<div class="transcript">' + "".join(

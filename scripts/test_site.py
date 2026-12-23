@@ -38,7 +38,9 @@ def main():
     if not url:
         class Quiet(http.server.SimpleHTTPRequestHandler):
             def log_message(self, *a): pass
-        srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(ROOT / "site")))
+        class Server(http.server.ThreadingHTTPServer):
+            def handle_error(self, *a): pass  # the browser drops video requests when a page closes
+        srv = Server(("127.0.0.1", 0), functools.partial(Quiet, directory=str(ROOT / "site")))
         threading.Thread(target=srv.serve_forever, daemon=True).start()
         url = f"http://127.0.0.1:{srv.server_port}/"
     SHOTS.mkdir(parents=True, exist_ok=True)

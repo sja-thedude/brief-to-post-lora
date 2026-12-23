@@ -1,11 +1,13 @@
 Loading pretrained model
-Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 2686.55it/s]
+
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]
+Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 2686.55it/s]
 Loading datasets
 Training
 [34m╭─[0m[34m [0m[1;35mmlx_lm.lora[0m[34m [0m[34m───────────────────────────────────────────────────────────────────────────────────────────────────────[0m[34m─╮[0m
 [34m│[0m    [39mmodel        [0m   [1mmlx-community/Qwen2.5-7B-Instruct-4bit[0m                                                            [34m│[0m
 [34m│[0m    [39mtype         [0m   [1mlora · 8 layers · rank 8[0m                                                                          [34m│[0m
-[34m│[0m    [39mdataset      [0m   [1m/Users/sja-thedude/Code/brief-to-post-lora/data[0m                                                   [34m│[0m
+[34m│[0m    [39mdataset      [0m   [1mdata[0m                                                   [34m│[0m
 [34m│[0m    [39moptimizer    [0m   [1madam · lr 1.0e-05[0m                                                                                 [34m│[0m
 [34m│[0m    [39mbatch · iters[0m   [1m1 · 50[0m                                                                                            [34m│[0m
 [34m│[0m    [39mmax seq      [0m   [1m512[0m                                                                                               [34m│[0m

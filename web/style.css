@@ -116,6 +116,7 @@ figcaption strong{font:650 1.2rem var(--display)}figcaption span{color:var(--sof
 .ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .ln.train{stroke:var(--soft);opacity:.75}.ln.valid{stroke:var(--accent);stroke-width:2.5}
 .pt{stroke:var(--card);stroke-width:2}.pt.valid{fill:var(--accent)}.pt.train{fill:var(--soft)}
+.kept{stroke:var(--soft);stroke-width:1.5;stroke-dasharray:6 4}
 .cross{stroke:var(--soft);stroke-width:1;opacity:0}
 .tip{position:absolute;top:0;left:0;pointer-events:none;background:var(--ink);color:var(--paper);padding:.5rem .7rem;border-radius:6px;font-size:.92rem;line-height:1.45;opacity:0;transition:opacity .15s;white-space:nowrap}
 .legend{display:flex;flex-wrap:wrap;gap:.3rem 1.25rem;margin:.75rem 0 0;padding:0;list-style:none;color:var(--soft)}
@@ -151,5 +152,5 @@ footer strong{color:var(--ink)}footer a{display:inline-flex;align-items:center;m
   .part{grid-template-columns:1fr;gap:.1rem}.part b{border-right:0;line-height:1.4}
   .post,.brief,.out header,.checks{padding-inline:1.1rem}
   .scores td,.scores td:last-child{width:auto}th,td{padding-inline:.35rem}
-  .val{font-size:1.15rem}.tick{font-size:19px}
+  .val{font-size:1.15rem}.tick,.lab{font-size:19px}
 }

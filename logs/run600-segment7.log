@@ -1,0 +1,23 @@
+Loading pretrained model
+
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]
+Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 4267.32it/s]
+Loading datasets
+Training
+Loading fine-tuned weights from adapters/run600/0000375_adapters.safetensors
+[34m╭─[0m[34m [0m[1;35mmlx_lm.lora[0m[34m [0m[34m───────────────────────────────────────────────────────────────────────────────────────────────────────[0m[34m─╮[0m
+[34m│[0m    [39mmodel        [0m   [1mmlx-community/Qwen2.5-7B-Instruct-4bit[0m                                                            [34m│[0m
+[34m│[0m    [39mtype         [0m   [1mlora · 8 layers · rank 8[0m                                                                          [34m│[0m
+[34m│[0m    [39mdataset      [0m   [1mdata[0m                                                   [34m│[0m
+[34m│[0m    [39moptimizer    [0m   [1madam · lr 1.0e-05[0m                                                                                 [34m│[0m
+[34m│[0m    [39mbatch · iters[0m   [1m1 · 225[0m                                                                                           [34m│[0m
+[34m│[0m    [39mmax seq      [0m   [1m512[0m                                                                                               [34m│[0m
+[34m╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯[0m
+Trainable parameters: 0.076% (5.767M/7615.617M)
+  [1miter   train_loss     tok/s     tokens[0m
+  [38;5;244m   1[0m    [1;35mval[0m [1m1.371[0m    [38;5;244m17.48s[0m
+  [38;5;244m  10[0m    [1;32m0.496 ▼[0m    [1m   40[0m    [38;5;244m  0.6k[0m
+  [38;5;244m  20[0m    [1;33m0.677 ▲[0m    [1m   40[0m    [38;5;244m  1.1k[0m
+  [1;32msave[0m  [38;5;244m0000025_adapters.safetensors[0m
+  [38;5;244m  30[0m    [1;32m0.622 ▼[0m    [1m   42[0m    [38;5;244m  1.7k[0m
+  [38;5;244m  40[0m    [1;33m0.634 ▲[0m    [1m   42[0m    [38;5;244m  2.3k[0m

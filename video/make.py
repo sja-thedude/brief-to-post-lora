@@ -9,7 +9,7 @@ from playwright.sync_api import sync_playwright
 
 HERE = Path(__file__).resolve().parent
 BUILD, SITE = HERE / "build", HERE.parent / "site"
-FPS, SETTLE = 30, 1.75
+FPS = 30
 
 
 def sh(*a):
@@ -35,13 +35,19 @@ def main():
             since = t - max(s for s in starts if s <= t + 1e-9)
             path = frames / f"{f:05d}.jpg"
             # The picture only changes just after a line starts, so still frames are linked, not re-shot.
-            if prev is None or since <= SETTLE:
+            line = max((l for l, s in zip(tl["lines"], starts) if s <= t + 1e-9), key=lambda l: l["start"])
+            settle = 1.75 if line["scene"] == "scores" else 1.0
+            if prev is None or since <= settle:
                 page.evaluate("t => window.seek(t)", t)
                 page.screenshot(path=path, type="jpeg", quality=96)
                 prev, shots = path, shots + 1
             else:
                 os.link(prev, path)
-        page.evaluate("window.seek(1)")
+        # Poster: the comparison without a caption, so nothing hides behind the player controls.
+        poster = next(l for l in tl["lines"] if l["scene"] == "compare" and "dim" in l)["start"] - 1
+        page.evaluate("t => { window.seek(t); document.getElementById('cap').style.display = 'none' }", poster)
+        (SITE / "media").mkdir(exist_ok=True)
+        page.screenshot(path=SITE / "media/poster.jpg", type="jpeg", quality=82)
         b.close()
     media = SITE / "media"
     media.mkdir(exist_ok=True)
