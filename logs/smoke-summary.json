@@ -1,0 +1,10 @@
+{
+  "name": "smoke",
+  "iters": 50,
+  "seconds": 159.3,
+  "exit_code": 0,
+  "stopped_for_swap": false,
+  "swap_before_mb": 0.0,
+  "swap_peak_mb": 1353.12,
+  "lowest_free_percent": 20
+}

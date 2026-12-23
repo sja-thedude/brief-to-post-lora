@@ -1,0 +1,13 @@
+{
+  "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
+  "name": "brief-to-post",
+  "account_id": "1e476f9187a9155c810c1910c39812f0",
+  "compatibility_date": "2026-05-01",
+  "workers_dev": true,
+  "main": "worker.js",
+  "assets": {
+    "directory": "./site",
+    "binding": "ASSETS",
+    "run_worker_first": ["/media/*"]
+  }
+}
