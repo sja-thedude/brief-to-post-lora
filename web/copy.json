@@ -1,0 +1,13 @@
+{
+  "video_length": "80 seconds",
+  "first_example": 10,
+  "chosen_iteration": 125,
+  "score_sentence": "Out of {n} test briefs, the original model passed all four checks on {base_all}. The fine-tuned model passed all four on {tuned_all}, and still broke the format on {tuned_miss}.",
+  "train_sentence": "I trained 8 of the model's layers for {iters} iterations, one example at a time. Validation loss was lowest after {chosen}, then rose as the model began to overfit. I kept that checkpoint before running the test.",
+  "limits": [
+    ["It can get facts wrong", "The scores check shape, not truth. For brief 15, the fine-tuned model wrote \"Day passes are free\", which the brief does not say. The original model also adds claims, such as \"thousands of happy parents\" for brief 5. Check every post before using it."],
+    ["It still misses the format", "{tuned_miss} of {n} fine-tuned posts broke the format rule. The most common causes were a missing part and a hook that ran too long."],
+    ["The test is small", "With {n} briefs, one post moves a score by 5 points. The test briefs also came from the same generated set as the training data, so real briefs may do worse."],
+    ["Training ran in segments", "Other work on the laptop needed the memory, so training paused and resumed {pauses} times. Each restart reset the optimizer and reshuffled the examples."]
+  ]
+}

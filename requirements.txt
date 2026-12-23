@@ -3,3 +3,5 @@ mlx==0.33.0
 kokoro==0.9.4
 soundfile==0.14.0
 playwright==1.66.1
+# torch 2.16 removed torch.jit.script, which a Kokoro dependency needs
+torch==2.8.0

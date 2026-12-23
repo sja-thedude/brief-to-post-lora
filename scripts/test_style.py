@@ -22,6 +22,8 @@ class ScorerTests(unittest.TestCase):
         s = score(GOOD.replace("\n\n", "\n"))
         self.assertFalse(s["format_followed"])
         self.assertTrue(s["three_hashtags"])
+        self.assertTrue(s["call_to_action"])
+        self.assertTrue(score(GOOD.replace("\n\n", " "))["call_to_action"])
 
     def test_long_hook_and_long_body_fail_format(self):
         self.assertFalse(score(GOOD.replace("Fresh", "very " * 12 + "Fresh"))["format_followed"])

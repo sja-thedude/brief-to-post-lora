@@ -1,0 +1,11 @@
+{
+  "name": "run600",
+  "iters": 600,
+  "seconds": 64.8,
+  "exit_code": -15,
+  "stopped_for_swap": true,
+  "stop_reason": "1144 MB swapped out within a minute",
+  "swap_before_mb": 1329.12,
+  "swap_peak_mb": 2456.81,
+  "lowest_free_percent": 20
+}

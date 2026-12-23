@@ -1,0 +1,914 @@
+{
+  "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+  "adapter": "adapters/final",
+  "test_examples": 20,
+  "settings": {
+    "temperature": 0.0,
+    "max_tokens": 220,
+    "system_prompt": "You turn a short business brief into one marketing post.\n\nWrite the post as exactly four parts, with one blank line between parts:\n1. Hook: one line, 12 words or fewer.\n2. Body: 2 to 3 short sentences, each 25 words or fewer.\n3. Call to action: one sentence that starts with a verb and tells the reader what to do next.\n4. Hashtags: exactly 3 hashtags on one line, separated by spaces.\n\nUse only facts from the brief. Do not use em dashes, emojis, headings or labels.\nReply with the post only."
+  },
+  "rules": {
+    "hook_max_words": 12,
+    "sentence_max_words": 25,
+    "cta_verbs_accepted": 182
+  },
+  "environment": {
+    "chip": "Apple M1 Pro, 16 GB",
+    "macos": "26.5.1",
+    "python": "3.11.1",
+    "mlx": "0.33.0",
+    "mlx_lm": "0.32.2"
+  },
+  "totals": {
+    "base": {
+      "format_followed": 0,
+      "three_hashtags": 12,
+      "call_to_action": 20,
+      "no_em_dashes": 19,
+      "all_four": 0,
+      "format_detail": {
+        "four_parts": 9,
+        "hook_one_short_line": 2,
+        "body_2_to_3_short_sentences": 2,
+        "cta_is_one_sentence": 9,
+        "hashtags_alone_on_last_line": 6
+      }
+    },
+    "fine_tuned": {
+      "format_followed": 12,
+      "three_hashtags": 20,
+      "call_to_action": 20,
+      "no_em_dashes": 20,
+      "all_four": 12,
+      "format_detail": {
+        "four_parts": 17,
+        "hook_one_short_line": 14,
+        "body_2_to_3_short_sentences": 15,
+        "cta_is_one_sentence": 17,
+        "hashtags_alone_on_last_line": 17
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": 1,
+      "brief": "New flavour launch: Copperpot Kombucha, hibiscus and lime, low sugar, brewed locally",
+      "reference": "Pink, sharp and wide awake.\n\nOur new hibiscus and lime kombucha is brewed locally. It is low in sugar and big on zing.\n\nPick up a bottle and tell us what you think.\n\n#CopperpotKombucha #HibiscusLime #LocalBrew",
+      "base": {
+        "output": "Discover our latest flavor: Copperpot Kombucha, a refreshing blend of hibiscus and lime, crafted with less sugar and brewed right here in our community.\n\nJoin us in celebrating this local, healthier choice for your taste buds.\n\n#Kombucha #LocalBrewery #HealthySip",
+        "tokens": 62,
+        "finish_reason": "stop",
+        "seconds": 3.57,
+        "scores": {
+          "format_followed": false,
+          "three_hashtags": true,
+          "call_to_action": true,
+          "no_em_dashes": true,
+          "format_detail": {
+            "four_parts": false,
+            "hook_one_short_line": false,
+            "body_2_to_3_short_sentences": false,
+            "cta_is_one_sentence": false,
+            "hashtags_alone_on_last_line": false
+          }
+        }
+      },
+      "fine_tuned": {
+        "output": "New flavour. Low sugar. Brewed locally.\n\nOur new hibiscus and lime flavour is here. It tastes like a summer breeze in a bottle. It is low in sugar and brewed right here.\n\nTry a bottle and taste the difference.\n\n#CopperpotKombucha #NewFlavour #LowSugar",
+        "tokens": 65,
+        "finish_reason": "stop",
+        "seconds": 2.92,
+        "scores": {
+          "format_followed": true,
+          "three_hashtags": true,
+          "call_to_action": true,
+          "no_em_dashes": true,
+          "format_detail": {
+            "four_parts": true,
+            "hook_one_short_line": true,
+            "body_2_to_3_short_sentences": true,
+            "cta_is_one_sentence": true,
+            "hashtags_alone_on_last_line": true
+          }
+        }
+      }
+    },
+    {
+      "id": 2,
+      "brief": "Gullwing Guesthouse has 6 rooms by the harbour. Off-season offer: stay 3 nights, pay for 2, November to March.",
+      "reference": "The harbour is quieter in winter. That is the point.\n\nFrom November to March, stay three nights and pay for two. We have just six rooms, all by the harbour.\n\nPick your dates and pack a thick jumper.\n\n#GullwingGuesthouse #HarbourStay #WinterBreak",
+      "base": {
+        "output": "Experience the sea breeze in our historic Gullwing Guesthouse. Six cozy rooms await by the harbour. Stay 3 nights, pay for 2, from November to March.\n\nBook now and save! \n\noffseason \nsave \nstaycheep",
+        "tokens": 51,
+        "finish_reason": "stop",
+        "seconds": 1.98,
+        "scores": {
+          "format_followed": false,
+          "three_hashtags": false,
+          "call_to_action": true,
+          "no_em_dashes": true,
+          "format_detail": {
+            "four_parts": false,
+            "hook_one_short_line": false,
+            "body_2_to_3_short_sentences": false,
+            "cta_is_one_sentence": false,
+            "hashtags_alone_on_last_line": false
+          }
+        }
+      },
+      "fine_tuned": {
+        "output": "Three nights, pay for two. Stay in a room by the harbour from November to March.\n\nBook a stay and see the harbour in a different light.\n\n#GullwingGuesthouse #HarbourStay #OffSeason",
+        "tokens": 45,
+        "finish_reason": "stop",
+        "seconds": 1.94,
+        "scores": {
+          "format_followed": false,
+          "three_hashtags": true,
+          "call_to_action": true,
+          "no_em_dashes": true,
+          "format_detail": {
+            "four_parts": false,
+            "hook_one_short_line": false,
+            "body_2_to_3_short_sentences": false,
+            "cta_is_one_sentence": false,
+            "hashtags_alone_on_last_line": false
+          }
+        }
+      }
+    },
+    {
+      "id": 3,
+      "brief": "Bracken & Bow archery-inspired leather bags. Handmade. Free monogram this month.",
+      "reference": "Your initials belong on something this good.\n\nOur leather bags are handmade and inspired by archery. This month, the monogram is free.\n\nChoose your bag and tell us your initials.\n\n#BrackenAndBow #LeatherBags #FreeMonogram",
+      "base": {
+        "output": "Discover Bracken & Bow's unique leather bags inspired by archery. Each piece is handmade with care. \n\nTake advantage of free monogramming this month. \n\nSign up for our newsletter to be the first to know about new designs. \n\n#BrackenBow #Handmade #FreeMonogram",
+        "tokens": 63,
+        "finish_reason": "stop",
+        "seconds": 2.23,
+        "scores": {
+          "format_followed": false,
+          "three_hashtags": true,
+          "call_to_action": true,
+          "no_em_dashes": true,
+          "format_detail": {
+            "four_parts": true,
+            "hook_one_short_line": false,
+            "body_2_to_3_short_sentences": false,
+            "cta_is_one_sentence": true,
+            "hashtags_alone_on_last_line": true
+          }
+        }
+      },
+      "fine_tuned": {
+        "output": "The bow and arrow have inspired our new leather bags.\n\nOur handmade bags are made for the modern archer. This month, get a free monogram.\n\nBring your bag to the next event.\n\n#BrackenAndBow #ArcheryInspired #HandmadeBags",
+        "tokens": 56,
+        "finish_reason": "stop",
+        "seconds": 2.14,
+        "scores": {
+          "format_followed": true,
+          "three_hashtags": true,
+          "call_to_action": true,
+          "no_em_dashes": true,
+          "format_detail": {
+            "four_parts": true,
+            "hook_one_short_line": true,
+            "body_2_to_3_short_sentences": true,
+            "cta_is_one_sentence": true,
+            "hashtags_alone_on_last_line": true
+          }
+        }
+      }
+    },
+    {
+      "id": 4,
+      "brief": "post for Dovetail Doughnuts, a vegan doughnut van that parks outside the library every Friday lunchtime",
+      "reference": "Friday has a hole in it. We can help.\n\nOur doughnut van parks outside the library every Friday lunchtime. Everything on board is vegan.\n\nWalk over on Friday and pick your favourite.\n\n#DovetailDoughnuts #VeganTreats #FridayLunch",
+      "base": {
+        "output": "Hook: Fresh vegan doughnuts every Friday at the library.\n\nBody: Dovetail Doughnuts brings sweet, plant-based treats to the library every Friday lunch. Choose from our delicious lineup, perfect for a healthy snack or a sweet treat.\n\nCall to action: Stop by and try a doughnut today!\n\nHashtags: veganfood, libraryevents, healthysnacks",
+        "tokens": 74,
+        "finish_reason": "stop",
+        "seconds": 2.65,
+        "scores": {
+          "format_followed": false,
+          "three_hashtags": false,
+          "call_to_action": true,
+          "no_em_dashes": true,
+          "format_detail": {
+            "four_parts": true,
+            "hook_one_short_line": true,
+            "body_2_to_3_short_sentences": true,
+            "cta_is_one_sentence": true,
+            "hashtags_alone_on_last_line": false
+          }
+        }
+      },
+      "fine_tuned": {
+        "output": "No more doughnut guilt. Our doughnuts are vegan and park outside the library every Friday lunchtime.\n\nThis week, try a doughnut with a book. We park outside the library every Friday lunchtime.\n\nOrder a doughnut and get a library card.\n\n#DovetailDoughnuts #VeganDoughnuts #LibraryLunch",
+        "tokens": 70,
+        "finish_reason": "stop",
+        "seconds": 2.54,
+        "scores": {
+          "format_followed": false,
+          "three_hashtags": true,
+          "call_to_action": true,
+          "no_em_dashes": true,
+          "format_detail": {
+            "four_parts": true,
+            "hook_one_short_line": false,
+            "body_2_to_3_short_sentences": true,
+            "cta_is_one_sentence": true,
+            "hashtags_alone_on_last_line": true
+          }
+        }
+      }
+    },
+    {
+      "id": 5,
+      "brief": "Bumblebrook Babies sells cloth nappy starter kits. Includes a video guide. Audience: curious but nervous parents.",
+      "reference": "Cloth nappies are less scary than you think.\n\nOur starter kit has what you need to give them a go. A video guide walks you through it.\n\nTry the kit and take it one nappy at a time.\n\n#BumblebrookBabies #ClothNappies #NewParentTips",
+      "base": {
+        "output": "Discover the ease and joy of cloth nappies with Bumblebrook Babies. Our starter kits come with everything you need plus a video guide to get you started.\n\nExplore our range and see how simple and sustainable cloth nappies can be. \n\nShop now and join the thousands of happy parents! \n\n#clothnappies #ecofriendly #parentingtips",
+        "tokens": 75,
+        "finish_reason": "stop",
+        "seconds": 2.63,
+        "scores": {
+          "format_followed": false,
+          "three_hashtags": true,
+          "call_to_action": true,
+          "no_em_dashes": true,
+          "format_detail": {
+            "four_parts": true,
+            "hook_one_short_line": false,
+            "body_2_to_3_short_sentences": false,
+            "cta_is_one_sentence": true,
+            "hashtags_alone_on_last_line": true
+          }
+        }
+      },
+      "fine_tuned": {
+        "output": "Newborn? No nappy?\n\nOur starter kit has everything you need. It includes a video guide so you feel ready.\n\nOrder your kit and feel confident.\n\n#BumblebrookBabies #ClothNappies #NewParents",
+        "tokens": 48,
+        "finish_reason": "stop",
+        "seconds": 1.93,
+        "scores": {
+          "format_followed": true,
+          "three_hashtags": true,
+          "call_to_action": true,
+          "no_em_dashes": true,
+          "format_detail": {
+            "four_parts": true,
+            "hook_one_short_line": true,
+            "body_2_to_3_short_sentences": true,
+            "cta_is_one_sentence": true,
+            "hashtags_alone_on_last_line": true
+          }
+        }
+      }
+    },
+    {
+      "id": 6,
+      "brief": "Whitlow Windows cleans windows monthly using only pure water, no chemicals. First clean half price.",
+      "reference": "Clearer windows, nothing nasty in the bucket.\n\nWe clean every month with pure water and no chemicals. Your first clean is half price.\n\nSign up and let the light back in.\n\n#WhitlowWindows #WindowCleaning #ChemicalFree",
+      "base": {
+        "output": "Save money and keep your windows sparkling with Whitlow Windows. Our pure water method ensures no residue or streaks. First cleaning offers half off the regular price.\n\nBook your clean today.\n\n#WhitlowWindows #CleanWindows #NoChemicals",
+        "tokens": 50,
+        "finish_reason": "stop",
+        "seconds": 1.91,
+        "scores": {
+          "format_followed": false,
+          "three_hashtags": true,
+          "call_to_action": true,
+          "no_em_dashes": true,
+          "format_detail": {
+            "four_parts": false,
+            "hook_one_short_line": false,
+            "body_2_to_3_short_sentences": false,
+            "cta_is_one_sentence": false,
+            "hashtags_alone_on_last_line": false
+          }
+        }
+      },
+      "fine_tuned": {
+        "output": "Half-price. Half the mess.\n\nWe clean windows with pure water. No chemicals. The first clean is half price.\n\nBook your first clean today.\n\n#WhitlowWindows #WindowCleaning #NoChemicals",
+        "tokens": 43,
+        "finish_reason": "stop",
+        "seconds": 1.8,
+        "scores": {
+          "format_followed": true,
+          "three_hashtags": true,
+          "call_to_action": true,
+          "no_em_dashes": true,
+          "format_detail": {
+            "four_parts": true,
+            "hook_one_short_line": true,
+            "body_2_to_3_short_sentences": true,
+            "cta_is_one_sentence": true,
+            "hashtags_alone_on_last_line": true
+          }
+        }
+      }
+    },
+    {
+      "id": 7,
+      "brief": "Saffron Sail, Persian restaurant, family-run, new weekday lunch menu with 2 courses. Office workers nearby.",
+      "reference": "Your desk will still be there after lunch.\n\nOur family-run Persian restaurant has a new weekday lunch menu. It is two courses and well worth leaving the office for.\n\nBring a colleague and join us for lunch.\n\n#SaffronSail #PersianFood #WeekdayLunch",
+      "base": {
+        "output": "Experience authentic Persian flavors at Saffron Sail, a family-run restaurant. Try our new weekday lunch menu with 2 courses and enjoy delicious meals close to your office.\n\nReserve your spot and taste Persian cuisine today.\n\n#PersianCuisine #FamilyOwned #WeekdayLunchSpecial",
+        "tokens": 59,
+        "finish_reason": "stop",
+        "seconds": 2.12,
+        "scores": {
+          "format_followed": false,
+          "three_hashtags": true,
+          "call_to_action": true,
+          "no_em_dashes": true,
+          "format_detail": {
+            "four_parts": false,
+            "hook_one_short_line": false,
+            "body_2_to_3_short_sentences": false,
+            "cta_is_one_sentence": false,
+            "hashtags_alone_on_last_line": false
+          }
+        }
+      },
+      "fine_tuned": {
+        "output": "Two courses. Lunch. New menu. Weekdays.\n\nOur family-run restaurant has a new lunch menu. Two courses. Weekdays. Office workers nearby.\n\nOrder lunch and taste the new menu.\n\n#SaffronSail #PersianFood #NewMenu",
+        "tokens": 53,
+        "finish_reason": "stop",
+        "seconds": 2.06,
+        "scores": {
+          "format_followed": false,
+          "three_hashtags": true,
+          "call_to_action": true,
+          "no_em_dashes": true,
+          "format_detail": {
+            "four_parts": true,
+            "hook_one_short_line": true,
+            "body_2_to_3_short_sentences": false,
+            "cta_is_one_sentence": true,
+            "hashtags_alone_on_last_line": true
+          }
+        }
+      }
+    },
+    {
+      "id": 8,
+      "brief": "Velo Vesper sells reflective cycling jackets for evening commuters. Waterproof. Winter launch.",
+      "reference": "Be the brightest thing on the road home.\n\nOur new jackets are reflective, waterproof and made for evening commutes. Winter can try its best.\n\nGet yours before the clocks change.\n\n#VeloVesper #CycleCommute #BeSeen",
+      "base": {
+        "output": "Discover Velo Vesper's reflective cycling jackets perfect for evening commutes. Stay visible and dry with our waterproof design.\n\nShop now and stay safe during your winter rides.",
+        "tokens": 35,
+        "finish_reason": "stop",
+        "seconds": 1.5,
+        "scores": {
+          "format_followed": false,
+          "three_hashtags": false,
+          "call_to_action": true,
+          "no_em_dashes": true,
+          "format_detail": {
+            "four_parts": false,
+            "hook_one_short_line": false,
+            "body_2_to_3_short_sentences": false,
+            "cta_is_one_sentence": false,
+            "hashtags_alone_on_last_line": false
+          }
+        }
+      },
+      "fine_tuned": {
+        "output": "The sun sets. The road gets dark. Wear something that sees you.\n\nOur reflective jackets are waterproof and made for evening commuters. The winter launch is here.\n\nOrder yours before the light goes out.\n\n#VeloVesper #ReflectiveJacket #EveningCommuter",
+        "tokens": 57,
+        "finish_reason": "stop",
+        "seconds": 2.17,
+        "scores": {
+          "format_followed": true,
+          "three_hashtags": true,
+          "call_to_action": true,
+          "no_em_dashes": true,
+          "format_detail": {
+            "four_parts": true,
+            "hook_one_short_line": true,
+            "body_2_to_3_short_sentences": true,
+            "cta_is_one_sentence": true,
+            "hashtags_alone_on_last_line": true
+          }
+        }
+      }
+    },
+    {
+      "id": 9,
+      "brief": "Cinderwick Candles, soy candles, 45 hour burn time, autumn collection just launched, scents: fig, woodsmoke, quince",
+      "reference": "Autumn, but make it glow.\n\nOur new collection comes in fig, woodsmoke and quince. Each soy candle burns for 45 hours.\n\nChoose your autumn scent today.\n\n#CinderwickCandles #SoyCandles #AutumnScents",
+      "base": {
+        "output": "Discover the warmth of our new autumn collection at Cinderwick Candles. Fig, woodsmoke, and quince scents fill your space with cozy vibes for hours.\n\nLight up your home with our long-burning candles that last up to 45 hours. \n\nExplore now and bring the season into your space.\n\n#SoyCandles #AutumnScents #HomeDecor",
+        "tokens": 78,
+        "finish_reason": "stop",
+        "seconds": 2.76,
+        "scores": {
+          "format_followed": false,
+          "three_hashtags": true,
+          "call_to_action": true,
+          "no_em_dashes": true,
+          "format_detail": {
+            "four_parts": true,
+            "hook_one_short_line": false,
+            "body_2_to_3_short_sentences": false,
+            "cta_is_one_sentence": true,
+            "hashtags_alone_on_last_line": true
+          }
+        }
+      },
+      "fine_tuned": {
+        "output": "The scent of autumn is in the air.\n\nOur new collection has a burn time of 45 hours. It includes fig, woodsmoke, and quince.\n\nLight a candle and feel the season.\n\n#CinderwickCandles #AutumnCollection #SoyCandles",
+        "tokens": 58,
+        "finish_reason": "stop",
+        "seconds": 2.29,
+        "scores": {
+          "format_followed": true,
+          "three_hashtags": true,
+          "call_to_action": true,
+          "no_em_dashes": true,
+          "format_detail": {
+            "four_parts": true,
+            "hook_one_short_line": true,
+            "body_2_to_3_short_sentences": true,
+            "cta_is_one_sentence": true,
+            "hashtags_alone_on_last_line": true
+          }
+        }
+      }
+    },
+    {
+      "id": 10,
+      "brief": "Fernhollow Spa wants to promote a midweek escape: Tuesday to Thursday, sauna, pool and lunch included.",
+      "reference": "Wednesday can feel like a holiday.\n\nOur midweek escape runs from Tuesday to Thursday. Sauna, pool and lunch are all included.\n\nPick your day and switch off your phone.\n\n#FernhollowSpa #MidweekEscape #SpaDay",
+      "base": {
+        "output": "Escape the routine with a midweek retreat at Fernhollow Spa—Tuesday to Thursday, enjoy sauna, pool access, and a complimentary lunch.\n\nReserve your peaceful getaway today.\n\n#MidweekEscape #SootheYourSenses #FernhollowSpa",
+        "tokens": 55,
+        "finish_reason": "stop",
+        "seconds": 2.02,
+        "scores": {
+          "format_followed": false,
+          "three_hashtags": true,
+          "call_to_action": true,
+          "no_em_dashes": false,
+          "format_detail": {
+            "four_parts": false,
+            "hook_one_short_line": false,
+            "body_2_to_3_short_sentences": false,
+            "cta_is_one_sentence": false,
+            "hashtags_alone_on_last_line": false
+          }
+        }
+      },
+      "fine_tuned": {
+        "output": "Midweek feels like a week too long.\n\nOur spa offers a Tuesday to Thursday escape. The sauna, pool and lunch are included.\n\nBook your midweek escape and feel the difference.\n\n#FernhollowSpa #MidweekEscape #SpaBreak",
+        "tokens": 53,
+        "finish_reason": "stop",
+        "seconds": 2.04,
+        "scores": {
+          "format_followed": true,
+          "three_hashtags": true,
+          "call_to_action": true,
+          "no_em_dashes": true,
+          "format_detail": {
+            "four_parts": true,
+            "hook_one_short_line": true,
+            "body_2_to_3_short_sentences": true,
+            "cta_is_one_sentence": true,
+            "hashtags_alone_on_last_line": true
+          }
+        }
+      }
+    },
+    {
+      "id": 11,
+      "brief": "Tidewell Yoga is starting a 6am sunrise class on the beach, June to August, mats provided.",
+      "reference": "Trade your snooze button for a sunrise.\n\nOur 6am beach class runs from June to August. We bring the mats, and the sea brings the soundtrack.\n\nJoin us on the sand for your first sunrise class.\n\n#TidewellYoga #SunriseYoga #BeachMornings",
+      "base": {
+        "output": "Experience the sunrise while stretching your mind and body at Tidewell Yoga's beachside class.\n\nJoin us every morning from June to August for a unique way to start your day.\n\nSign up now for the sunrise magic.\n\nyoga beach sunrise",
+        "tokens": 50,
+        "finish_reason": "stop",
+        "seconds": 1.89,
+        "scores": {
+          "format_followed": false,
+          "three_hashtags": false,
+          "call_to_action": true,
+          "no_em_dashes": true,
+          "format_detail": {
+            "four_parts": true,
+            "hook_one_short_line": false,
+            "body_2_to_3_short_sentences": false,
+            "cta_is_one_sentence": true,
+            "hashtags_alone_on_last_line": false
+          }
+        }
+      },
+      "fine_tuned": {
+        "output": "The sun rises and so does the energy.\n\nOur new 6am beach yoga class runs from June to August. Mats are provided.\n\nJoin us for the first light.\n\n#TidewellYoga #SunriseYoga #BeachYoga",
+        "tokens": 52,
+        "finish_reason": "stop",
+        "seconds": 2.03,
+        "scores": {
+          "format_followed": true,
+          "three_hashtags": true,
+          "call_to_action": true,
+          "no_em_dashes": true,
+          "format_detail": {
+            "four_parts": true,
+            "hook_one_short_line": true,
+            "body_2_to_3_short_sentences": true,
+            "cta_is_one_sentence": true,
+            "hashtags_alone_on_last_line": true
+          }
+        }
+      }
+    },
+    {
+      "id": 12,
+      "brief": "Ironwren Gym. Small group strength training for women over 40. Six per class.",
+      "reference": "Strong has no expiry date.\n\nOur strength classes are designed for women over 40. With just six people in each group, nobody gets lost at the back.\n\nTry a class and feel what strong can be.\n\n#IronwrenGym #StrongOver40 #StrengthTraining",
+      "base": {
+        "output": "Discover strength and community at Ironwren Gym. Our small group classes are tailored for women over 40, focusing on strength training in a supportive environment. Six spots available per class.\n\nSign up now for your spot.\n\nfitwomen strengthclasses community",
+        "tokens": 51,
+        "finish_reason": "stop",
+        "seconds": 1.93,
+        "scores": {
+          "format_followed": false,
+          "three_hashtags": false,
+          "call_to_action": true,
+          "no_em_dashes": true,
+          "format_detail": {
+            "four_parts": false,
+            "hook_one_short_line": false,
+            "body_2_to_3_short_sentences": false,
+            "cta_is_one_sentence": false,
+            "hashtags_alone_on_last_line": false
+          }
+        }
+      },
+      "fine_tuned": {
+        "output": "Too old to lift? Too young to retire?\n\nOur small group strength training is made for women over 40. Six people. Six weeks. Six reasons to feel strong.\n\nJoin the next class.\n\n#IronwrenGym #WomenOver40 #SmallGroupStrength",
+        "tokens": 57,
+        "finish_reason": "stop",
+        "seconds": 2.17,
+        "scores": {
+          "format_followed": false,
+          "three_hashtags": true,
+          "call_to_action": true,
+          "no_em_dashes": true,
+          "format_detail": {
+            "four_parts": true,
+            "hook_one_short_line": true,
+            "body_2_to_3_short_sentences": false,
+            "cta_is_one_sentence": true,
+            "hashtags_alone_on_last_line": true
+          }
+        }
+      }
+    },
+    {
+      "id": 13,
+      "brief": "Mapleton Memory Cafe is a free weekly meet-up for people with dementia and their carers. Wednesdays 10.30am. Music and cake.",
+      "reference": "There is a place at the table for both of you.\n\nOur free cafe is for people with dementia and their carers. We meet on Wednesdays at 10.30am for music and cake.\n\nCome along this Wednesday, just as you are.\n\n#MapletonMemoryCafe #DementiaSupport #CarersWelcome",
+      "base": {
+        "output": "Join us every Wednesday at the Mapleton Memory Cafe for free support and connection.\n\nEnjoy live music, delicious cake, and a caring community.\n\nSign up now to reserve your spot.\n\nmemorysupport musicdelight wednesdaymeetup",
+        "tokens": 46,
+        "finish_reason": "stop",
+        "seconds": 1.91,
+        "scores": {
+          "format_followed": false,
+          "three_hashtags": false,
+          "call_to_action": true,
+          "no_em_dashes": true,
+          "format_detail": {
+            "four_parts": true,
+            "hook_one_short_line": false,
+            "body_2_to_3_short_sentences": false,
+            "cta_is_one_sentence": true,
+            "hashtags_alone_on_last_line": false
+          }
+        }
+      },
+      "fine_tuned": {
+        "output": "No more loneliness.\n\nOur meet-up is a quiet corner where people with dementia feel at home. It is a place where carers can take a break and enjoy some cake. The music is a familiar friend.\n\nCome along and see for yourself.\n\n#MapletonMemoryCafe #DementiaAwareness #CarersSupport",
+        "tokens": 65,
+        "finish_reason": "stop",
+        "seconds": 2.47,
+        "scores": {
+          "format_followed": true,
+          "three_hashtags": true,
+          "call_to_action": true,
+          "no_em_dashes": true,
+          "format_detail": {
+            "four_parts": true,
+            "hook_one_short_line": true,
+            "body_2_to_3_short_sentences": true,
+            "cta_is_one_sentence": true,
+            "hashtags_alone_on_last_line": true
+          }
+        }
+      }
+    },
+    {
+      "id": 14,
+      "brief": "Cloudberry Bedding: linen sheets that get softer with every wash. Two new colours, moss and clay.",
+      "reference": "Sheets that improve with age.\n\nOur linen gets softer with every wash. It now comes in two new colours, moss and clay.\n\nChoose your colour and make the bed worth staying in.\n\n#CloudberryBedding #LinenSheets #SofterEveryWash",
+      "base": {
+        "output": "Discover Cloudberry Bedding: linen sheets that become more comfortable with each wash. Now in two new shades, moss and clay.\n\nExplore our collection and experience the difference. \n\n#linens #softness #newcolors",
+        "tokens": 47,
+        "finish_reason": "stop",
+        "seconds": 1.8,
+        "scores": {
+          "format_followed": false,
+          "three_hashtags": true,
+          "call_to_action": true,
+          "no_em_dashes": true,
+          "format_detail": {
+            "four_parts": false,
+            "hook_one_short_line": false,
+            "body_2_to_3_short_sentences": false,
+            "cta_is_one_sentence": false,
+            "hashtags_alone_on_last_line": false
+          }
+        }
+      },
+      "fine_tuned": {
+        "output": "Two new colours. Moss and clay. Your sheets get softer with every wash.\n\nOrder a set and see the difference.\n\n#CloudberryBedding #LinenSheets #SoftAsCloth",
+        "tokens": 42,
+        "finish_reason": "stop",
+        "seconds": 1.72,
+        "scores": {
+          "format_followed": false,
+          "three_hashtags": true,
+          "call_to_action": true,
+          "no_em_dashes": true,
+          "format_detail": {
+            "four_parts": false,
+            "hook_one_short_line": false,
+            "body_2_to_3_short_sentences": false,
+            "cta_is_one_sentence": false,
+            "hashtags_alone_on_last_line": false
+          }
+        }
+      }
+    },
+    {
+      "id": 15,
+      "brief": "Hatchmark Coworking: day passes, quiet room, fast wifi, free coffee. Audience: remote workers tired of home.",
+      "reference": "Your kitchen table called. It wants a day off.\n\nGet a day pass and work from a quiet room with fast wifi. The coffee is free.\n\nCome in for a day and see how much you finish.\n\n#HatchmarkCoworking #RemoteWork #DayPass",
+      "base": {
+        "output": "Escape the home office chaos with Hatchmark Coworking. Enjoy a quiet room, fast wifi, and free coffee.  \nFind your focus and productivity at Hatchmark Coworking today.\n\nbook a day pass now\n\nhatchmarkcoworking quietroom productivity",
+        "tokens": 54,
+        "finish_reason": "stop",
+        "seconds": 2.12,
+        "scores": {
+          "format_followed": false,
+          "three_hashtags": false,
+          "call_to_action": true,
+          "no_em_dashes": true,
+          "format_detail": {
+            "four_parts": false,
+            "hook_one_short_line": false,
+            "body_2_to_3_short_sentences": false,
+            "cta_is_one_sentence": false,
+            "hashtags_alone_on_last_line": false
+          }
+        }
+      },
+      "fine_tuned": {
+        "output": "Working from home is lonely.\n\nOur quiet room and fast wifi are made for tired remote workers. Day passes are free.\n\nBook a day and get free coffee.\n\n#HatchmarkCoworking #RemoteWork #Coworking",
+        "tokens": 47,
+        "finish_reason": "stop",
+        "seconds": 1.97,
+        "scores": {
+          "format_followed": true,
+          "three_hashtags": true,
+          "call_to_action": true,
+          "no_em_dashes": true,
+          "format_detail": {
+            "four_parts": true,
+            "hook_one_short_line": true,
+            "body_2_to_3_short_sentences": true,
+            "cta_is_one_sentence": true,
+            "hashtags_alone_on_last_line": true
+          }
+        }
+      }
+    },
+    {
+      "id": 16,
+      "brief": "Larkspur Chocolate makes dark chocolate bars with sea salt. Campaign: thank-you gifts for teachers.",
+      "reference": "Thank a teacher in dark chocolate.\n\nA kind note says a lot, and a good bar says a little more. Ours is dark chocolate with sea salt.\n\nChoose a bar for the teacher who made this year better.\n\n#LarkspurChocolate #TeacherGifts #DarkChocolate",
+      "base": {
+        "output": "Savor the perfect blend of rich dark chocolate and subtle sea salt. Perfect for teachers who deserve something special.\n\nExpress your gratitude with Larkspur Chocolate's dark chocolate bars. \n\nSend a thank-you today. \n\n#thankyougifts #educatorappreciation #chocolatemadebetter",
+        "tokens": 62,
+        "finish_reason": "stop",
+        "seconds": 2.2,
+        "scores": {
+          "format_followed": false,
+          "three_hashtags": true,
+          "call_to_action": true,
+          "no_em_dashes": true,
+          "format_detail": {
+            "four_parts": true,
+            "hook_one_short_line": false,
+            "body_2_to_3_short_sentences": false,
+            "cta_is_one_sentence": true,
+            "hashtags_alone_on_last_line": true
+          }
+        }
+      },
+      "fine_tuned": {
+        "output": "Dark chocolate with sea salt. It is a teacher's favourite.\n\nOur chocolate bars are the perfect thank-you gift. Give one to the teacher who deserves it.\n\n#LarkspurChocolate #TeachersThankYou #DarkChocolate",
+        "tokens": 46,
+        "finish_reason": "stop",
+        "seconds": 1.86,
+        "scores": {
+          "format_followed": false,
+          "three_hashtags": true,
+          "call_to_action": true,
+          "no_em_dashes": true,
+          "format_detail": {
+            "four_parts": false,
+            "hook_one_short_line": false,
+            "body_2_to_3_short_sentences": false,
+            "cta_is_one_sentence": false,
+            "hashtags_alone_on_last_line": false
+          }
+        }
+      }
+    },
+    {
+      "id": 17,
+      "brief": "Candlewren Bath House opens for silent bathing on Sunday evenings. No talking, candlelight, 90 minute slots.",
+      "reference": "The quietest ninety minutes of your week.\n\nOur silent bathing slots run on Sunday evenings by candlelight. Nobody talks, and nobody minds.\n\nBook a slot and leave the week at the door.\n\n#CandlewrenBathHouse #SilentBathing #SundayEvening",
+      "base": {
+        "output": "Discover the serene experience of silent bathing at Candlewren Bath House on Sunday evenings.\n\nEnjoy the calming ambiance with candlelight as your only companion. Book your 90-minute slot now.\n\nReserve your spot for a tranquil escape.\n\n#SilentBathing #CandlewrenBathHouse #EveningRelaxation",
+        "tokens": 67,
+        "finish_reason": "stop",
+        "seconds": 2.42,
+        "scores": {
+          "format_followed": false,
+          "three_hashtags": true,
+          "call_to_action": true,
+          "no_em_dashes": true,
+          "format_detail": {
+            "four_parts": true,
+            "hook_one_short_line": false,
+            "body_2_to_3_short_sentences": true,
+            "cta_is_one_sentence": true,
+            "hashtags_alone_on_last_line": true
+          }
+        }
+      },
+      "fine_tuned": {
+        "output": "Silent nights. No talking. Just candlelight.\n\nOur new bath house opens on Sunday evenings. Book a 90 minute slot and take a step back.\n\nBook a slot and join us.\n\n#CandlewrenBathHouse #SilentBathing #NoTalking",
+        "tokens": 57,
+        "finish_reason": "stop",
+        "seconds": 2.24,
+        "scores": {
+          "format_followed": true,
+          "three_hashtags": true,
+          "call_to_action": true,
+          "no_em_dashes": true,
+          "format_detail": {
+            "four_parts": true,
+            "hook_one_short_line": true,
+            "body_2_to_3_short_sentences": true,
+            "cta_is_one_sentence": true,
+            "hashtags_alone_on_last_line": true
+          }
+        }
+      }
+    },
+    {
+      "id": 18,
+      "brief": "Bikes for Brindle fixes donated bikes and gives them to teenagers who need transport to college.",
+      "reference": "That rusty bike could get someone to college.\n\nWe fix donated bikes and give them to teenagers who need a way to get there. Old and squeaky is fine by us.\n\nDonate the bike you no longer ride.\n\n#BikesForBrindle #DonateABike #GetToCollege",
+      "base": {
+        "output": "Bikes for Brindle repairs donated bikes to provide essential transportation for teens heading to college.\n\nJoin us in making a difference by donating a bike today.\n\nfix ride share",
+        "tokens": 34,
+        "finish_reason": "stop",
+        "seconds": 1.49,
+        "scores": {
+          "format_followed": false,
+          "three_hashtags": false,
+          "call_to_action": true,
+          "no_em_dashes": true,
+          "format_detail": {
+            "four_parts": false,
+            "hook_one_short_line": false,
+            "body_2_to_3_short_sentences": false,
+            "cta_is_one_sentence": false,
+            "hashtags_alone_on_last_line": false
+          }
+        }
+      },
+      "fine_tuned": {
+        "output": "Donate a bike and give a teenager a ride.\n\nWe fix donated bikes and give them to teenagers who need transport to college. Every bike helps someone get there.\n\nDonate a bike today.\n\n#BikesForBrindle #DonateABike #TeenTransport",
+        "tokens": 51,
+        "finish_reason": "stop",
+        "seconds": 1.98,
+        "scores": {
+          "format_followed": true,
+          "three_hashtags": true,
+          "call_to_action": true,
+          "no_em_dashes": true,
+          "format_detail": {
+            "four_parts": true,
+            "hook_one_short_line": true,
+            "body_2_to_3_short_sentences": true,
+            "cta_is_one_sentence": true,
+            "hashtags_alone_on_last_line": true
+          }
+        }
+      }
+    },
+    {
+      "id": 19,
+      "brief": "Sudsworth Car Wash is a hand car wash using recycled rainwater. Ready in 20 minutes.",
+      "reference": "Clean car. Clear conscience.\n\nWe wash every car by hand with recycled rainwater. Yours will be ready in 20 minutes.\n\nDrive in and take a short break.\n\n#SudsworthCarWash #HandCarWash #RecycledWater",
+      "base": {
+        "output": "Experience a hand car wash using recycled rainwater for a greener clean.\n\nGet a sparkling clean car in just 20 minutes without the water wastage.\n\nBook your car wash now to save the planet and get a shiny ride.\n\n#GreenWash #RecycledWater #QuickClean",
+        "tokens": 59,
+        "finish_reason": "stop",
+        "seconds": 2.1,
+        "scores": {
+          "format_followed": false,
+          "three_hashtags": true,
+          "call_to_action": true,
+          "no_em_dashes": true,
+          "format_detail": {
+            "four_parts": true,
+            "hook_one_short_line": true,
+            "body_2_to_3_short_sentences": false,
+            "cta_is_one_sentence": true,
+            "hashtags_alone_on_last_line": true
+          }
+        }
+      },
+      "fine_tuned": {
+        "output": "Wet, wash, and dry. Your car gets a hand wash in 20 minutes.\n\nWe use recycled rainwater. Your car gets clean, and the planet gets a little greener.\n\nBook a wash and see the difference.\n\n#SudsworthCarWash #HandWash #RecycledWater",
+        "tokens": 64,
+        "finish_reason": "stop",
+        "seconds": 2.32,
+        "scores": {
+          "format_followed": false,
+          "three_hashtags": true,
+          "call_to_action": true,
+          "no_em_dashes": true,
+          "format_detail": {
+            "four_parts": true,
+            "hook_one_short_line": false,
+            "body_2_to_3_short_sentences": true,
+            "cta_is_one_sentence": true,
+            "hashtags_alone_on_last_line": true
+          }
+        }
+      }
+    },
+    {
+      "id": 20,
+      "brief": "Thatch & Thyme pub has a new quiz night. Tuesdays 8pm. Teams up to 6. Winners get their dinner free.",
+      "reference": "Your useless knowledge could pay for dinner.\n\nQuiz night starts at 8pm every Tuesday. Bring a team of up to six, and winners get their dinner free.\n\nRound up your cleverest friends for Tuesday.\n\n#ThatchAndThyme #QuizNight #PubQuiz",
+      "base": {
+        "output": "Discover Thatch & Thyme's exciting new Tuesday night quiz! Teams of up to six can compete for the title and a free dinner. Join us and test your knowledge.\n\nSign up now for the next quiz night.\n\n#QuizNight #ThatchAndThyme #FreeDinner",
+        "tokens": 58,
+        "finish_reason": "stop",
+        "seconds": 2.18,
+        "scores": {
+          "format_followed": false,
+          "three_hashtags": true,
+          "call_to_action": true,
+          "no_em_dashes": true,
+          "format_detail": {
+            "four_parts": false,
+            "hook_one_short_line": false,
+            "body_2_to_3_short_sentences": false,
+            "cta_is_one_sentence": false,
+            "hashtags_alone_on_last_line": false
+          }
+        }
+      },
+      "fine_tuned": {
+        "output": "New quiz night. Teams of up to six. It is on Tuesdays at 8pm.\n\nThe winners get their dinner free. Join us and test your knowledge.\n\nCome and join a team.\n\n#ThatchAndThyme #QuizNight #PubTrivia",
+        "tokens": 53,
+        "finish_reason": "stop",
+        "seconds": 2.15,
+        "scores": {
+          "format_followed": false,
+          "three_hashtags": true,
+          "call_to_action": true,
+          "no_em_dashes": true,
+          "format_detail": {
+            "four_parts": true,
+            "hook_one_short_line": false,
+            "body_2_to_3_short_sentences": true,
+            "cta_is_one_sentence": true,
+            "hashtags_alone_on_last_line": true
+          }
+        }
+      }
+    }
+  ]
+}
