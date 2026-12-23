@@ -1,4 +1,4 @@
-"""Browser checks for the built page. Run: python scripts/test_site.py [url]
+"""Browser checks for the built page. Run: python scripts/check_site.py [url]
 
 Checks every example against results.json, both themes, phone width, tap targets,
 keyboard use, contrast and broken files. Uses a local server unless a URL is given.

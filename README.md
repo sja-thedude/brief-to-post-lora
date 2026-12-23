@@ -83,11 +83,11 @@ python scripts/evaluate.py --adapter adapters/final
 
 # Page
 python scripts/build_site.py && python scripts/make_og.py
-python scripts/test_site.py
+python scripts/check_site.py
 
 # Video
 python video/narrate.py && python video/make.py
-python scripts/test_video.py
+python scripts/check_video.py
 ```
 
 Model weights and adapters are not in the repo, so training comes before evaluation. An uninterrupted run will not match these numbers exactly. `scripts/train.py` stops if the Mac starts to swap heavily. `scripts/train_long.py` does the full run and makes way for other large jobs.
