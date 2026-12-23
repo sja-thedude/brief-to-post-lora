@@ -17,7 +17,7 @@ tags:
 
 A LoRA adapter by Syeda Juveria Afreen that turns a short business brief into a marketing post in one fixed style: a hook, 2 to 3 short sentences, a call to action and 3 hashtags, with no em dashes.
 
-It is a small learning project, not a production model. See every saved output on the [demo page](https://brief-to-post.sjapathway.workers.dev).
+It is a small learning project, not a production model. See every saved output on the [demo page](https://brief-to-post.sjapathway.workers.dev), and the code and data on [GitHub](https://github.com/sja-thedude/brief-to-post-lora).
 
 ## Use it
 
@@ -28,6 +28,7 @@ pip install mlx-lm
 ```
 
 ```python
+from huggingface_hub import snapshot_download
 from mlx_lm import load, generate
 
 SYSTEM_PROMPT = """You turn a short business brief into one marketing post.
@@ -41,7 +42,8 @@ Write the post as exactly four parts, with one blank line between parts:
 Use only facts from the brief. Do not use em dashes, emojis, headings or labels.
 Reply with the post only."""
 
-model, tokenizer = load("mlx-community/Qwen2.5-7B-Instruct-4bit", adapter_path="path/to/this/adapter")
+adapter = snapshot_download("SJA-TheDude/brief-to-post-lora")
+model, tokenizer = load("mlx-community/Qwen2.5-7B-Instruct-4bit", adapter_path=adapter)
 prompt = tokenizer.apply_chat_template(
     [{"role": "system", "content": SYSTEM_PROMPT},
      {"role": "user", "content": "Fernhollow Spa wants to promote a midweek escape: Tuesday to Thursday, sauna, pool and lunch included."}],

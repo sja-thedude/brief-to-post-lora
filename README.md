@@ -90,7 +90,7 @@ python video/narrate.py && python video/make.py
 python scripts/check_video.py
 ```
 
-Model weights and adapters are not in the repo, so training comes before evaluation. An uninterrupted run will not match these numbers exactly. `scripts/train.py` stops if the Mac starts to swap heavily. `scripts/train_long.py` does the full run and makes way for other large jobs.
+Model weights and adapters are not in the repo, so training comes before evaluation. To try the trained adapter without training, download it from [Hugging Face](https://huggingface.co/SJA-TheDude/brief-to-post-lora); its model card has a short example. An uninterrupted run will not match these numbers exactly. `scripts/train.py` stops if the Mac starts to swap heavily. `scripts/train_long.py` does the full run and makes way for other large jobs.
 
 If you change the results, update the wording in `web/copy.json` and `video/script.json` too. The page fills in its tables from `results.json`, but the narration is written by hand.
 
@@ -107,6 +107,7 @@ MLX and MLX LM for training and generation, Kokoro for narration, Playwright and
 | Part | Licence |
 |---|---|
 | This code and data | [MIT](LICENSE) |
+| [Trained adapter](https://huggingface.co/SJA-TheDude/brief-to-post-lora) | Apache 2.0 |
 | [Qwen2.5 7B Instruct](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct) and its [MLX 4-bit version](https://huggingface.co/mlx-community/Qwen2.5-7B-Instruct-4bit) | Apache 2.0 |
 | [MLX](https://github.com/ml-explore/mlx) and [MLX LM](https://github.com/ml-explore/mlx-lm) | MIT |
 | [Kokoro 82M](https://huggingface.co/hexgrad/Kokoro-82M) | Apache 2.0 |
